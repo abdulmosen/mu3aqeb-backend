@@ -1,0 +1,17 @@
+from sqlalchemy import Column, Integer, String, Boolean
+from sqlalchemy.orm import relationship
+from app.db.base import Base
+from app.models.institution_activity import institution_activity
+
+class Activity(Base):
+    __tablename__ = 'activities'
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String(255), unique=True, nullable=False)
+    is_active = Column(Boolean, default=True)
+
+    institutions = relationship(
+        'Institution',
+        secondary=institution_activity,
+        back_populates='activities'
+    )
